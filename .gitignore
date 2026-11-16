@@ -1,0 +1,10 @@
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+# assignment materials provided privately; keep out of git
+reference/
+# large run artifacts (checkpoints, full histories)
+runs/
+*.pt
+.DS_Store
