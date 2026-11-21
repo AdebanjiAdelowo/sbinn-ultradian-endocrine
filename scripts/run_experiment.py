@@ -14,6 +14,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import os
 import sys
 import time
 from pathlib import Path
@@ -62,6 +63,11 @@ def main():
     ap.add_argument("--lr-decay-every", type=int, default=0)
     ap.add_argument("--threads", type=int, default=4)
     ap.add_argument("--log-every", type=int, default=1000)
+    ap.add_argument("--ckpt-every-iters", type=int, default=5000)
+    ap.add_argument("--ckpt-every-seconds", type=float, default=300.0)
+    ap.add_argument("--no-checkpoint", action="store_true", help="disable checkpoints and resume")
+    ap.add_argument("--extend-from", default=None,
+                    help="final checkpoint of a finished run to continue (same settings, larger --iters)")
     args = ap.parse_args()
 
     out = ROOT / "results" / args.name
@@ -83,15 +89,36 @@ def main():
                           threads=args.threads, log_every=args.log_every)
         data_kw = dict(t_obs=t[idx], g_obs=g_obs)
 
-    np.savetxt(out / "glucose_observations.csv", np.c_[t[idx], g_obs], delimiter=",",
-               header="t_min,G_mg", comments="")
-    (out / "config.json").write_text(json.dumps({**vars(args), "mode": mode,
-                                                 "infer": list(cfg.infer),
-                                                 "w_ode": cfg.w_ode, "w_data": cfg.w_data},
-                                                indent=2))
+    ckpt_dir = ROOT / "runs" / args.name / "checkpoints"
+    if not args.no_checkpoint:
+        cfg.ckpt_dir = str(ckpt_dir)
+        cfg.ckpt_every_iters = args.ckpt_every_iters
+        cfg.ckpt_every_seconds = args.ckpt_every_seconds
+    if args.extend_from:
+        if args.no_checkpoint:
+            sys.exit("--extend-from needs checkpointing")
+        cfg.extend_from = str(Path(args.extend_from).resolve())
+
+    config = {**vars(args), "mode": mode, "infer": list(cfg.infer),
+              "w_ode": cfg.w_ode, "w_data": cfg.w_data}
+    cfg_path = out / "config.json"
+    if cfg_path.exists():
+        old = json.loads(cfg_path.read_text())
+        if old != json.loads(json.dumps(config)):
+            sys.exit(f"{cfg_path} exists with a different configuration; use a new --name")
+    else:
+        cfg_path.write_text(json.dumps(config, indent=2))
+    obs_path = out / "glucose_observations.csv"
+    if not obs_path.exists():
+        np.savetxt(obs_path, np.c_[t[idx], g_obs], delimiter=",", header="t_min,G_mg", comments="")
 
     t_start = time.time()
-    log = open(out / "train.log", "w")
+    log = open(out / "train.log", "a")
+    print(f"=== session start {time.strftime('%Y-%m-%d %H:%M:%S')} pid {os.getpid()} ===",
+          file=log, flush=True)
+
+    def log_msg(m):
+        print(f"[{time.strftime('%H:%M:%S')}] {m}", file=log, flush=True)
 
     def cb(stage, it, hist):
         if it % (10 * args.log_every) == 0:
@@ -100,13 +127,19 @@ def main():
                    f"data {hist['data'][-1]:.3e} ode {' '.join(f'{v:.1e}' for v in ode)}")
             if cfg.infer:
                 p = hist["params"][-1]
-                msg += " | " + " ".join(f"{k}={p[k]:.4g}" for k in list(p)[:6])
+                msg += " | " + " ".join(f"{k}={p[k]:.4g}" for k in p)
             print(msg, file=log, flush=True)
 
     x1 = sim.x[-1] if mode == "endpoints" else None
     model, params, hist = train(cfg, t_col=t, x0=X0, meal_t=MEAL_T_TRAIN, meal_q=MEAL_Q_TRAIN,
-                                x1=x1, callback=cb, **data_kw)
+                                x1=x1, callback=cb, log=log_msg, **data_kw)
     wall = time.time() - t_start
+    runtime = None
+    if cfg.ckpt_dir:
+        from sbinn_ultradian import checkpoint as ck
+        runtime = ck.load(ckpt_dir / ck.FINAL)["runtime"]
+        log_msg(f"final checkpoint: training time {runtime['elapsed_s']:.0f} s over "
+                f"{len(runtime['sessions'])} session(s), steps {runtime['steps_executed']}")
     log.close()
 
     # network prediction on the training window
@@ -116,7 +149,10 @@ def main():
               for i, s in enumerate(STATE_NAMES)}
 
     inferred = params.snapshot()
-    summary = {"name": args.name, "wall_s": wall, "rel_l2_nn_vs_truth": rel_l2,
+    summary = {"name": args.name, "wall_s": wall,
+               "training_time_s": runtime["elapsed_s"] if runtime else wall,
+               "sessions": len(runtime["sessions"]) if runtime else 1,
+               "optimizer_steps": runtime["steps_executed"] if runtime else None, "rel_l2_nn_vs_truth": rel_l2,
                "final_loss": {"data": hist["data"][-1], "ode": hist["ode"][-1],
                               "total": hist["total"][-1]}}
 
@@ -142,9 +178,9 @@ def main():
     np.save(out / "nn_prediction.npy", x_nn.astype(np.float32))
     (out / "history.json").write_text(json.dumps(hist))
     (out / "summary.json").write_text(json.dumps(summary, indent=2))
-    ck = ROOT / "runs" / args.name
-    ck.mkdir(parents=True, exist_ok=True)
-    torch.save({"model": model.state_dict(), "params": params.state_dict()}, ck / "final.pt")
+    run_dir = ROOT / "runs" / args.name
+    run_dir.mkdir(parents=True, exist_ok=True)
+    torch.save({"model": model.state_dict(), "params": params.state_dict()}, run_dir / "final.pt")
     print(json.dumps(summary, indent=2))
 
 

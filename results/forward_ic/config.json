@@ -1,0 +1,27 @@
+{
+  "name": "forward_ic",
+  "problem": "forward",
+  "params": "test1",
+  "init": "center",
+  "mode": "ic",
+  "iters": 200000,
+  "stage1": 10000,
+  "n_obs": 360,
+  "noise": 0.0,
+  "seed": 0,
+  "data_seed": 0,
+  "lr": 0.001,
+  "lr_decay_every": 50000,
+  "threads": 4,
+  "log_every": 1000,
+  "infer": [],
+  "w_ode": [
+    1.0,
+    1.0,
+    0.01,
+    1.0,
+    1.0,
+    1.0
+  ],
+  "w_data": 0.01
+}

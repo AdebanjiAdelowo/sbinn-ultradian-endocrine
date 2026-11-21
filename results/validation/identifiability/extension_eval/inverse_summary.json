@@ -1,0 +1,20 @@
+{
+ "provisional": false,
+ "runs": {
+  "B600": {
+   "name": "m3B_t1_random_s0",
+   "checkpoint": "runs/m3B_t1_random_s0/checkpoints/ckpt_final.pt",
+   "kind": "final"
+  },
+  "B700": {
+   "name": "m4B_ext700k",
+   "checkpoint": "runs/m4B_ext700k/checkpoints/ckpt_final.pt",
+   "kind": "final"
+  },
+  "B800": {
+   "name": "m4B_ext800k",
+   "checkpoint": "runs/m4B_ext800k/checkpoints/ckpt_final.pt",
+   "kind": "final"
+  }
+ }
+}

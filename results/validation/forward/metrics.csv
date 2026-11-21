@@ -1,0 +1,37 @@
+subset,state,unit,n_points,rel_l2,rmse,nrmse,mae,max_ae,ic_abs_err,note
+collocation,Ip,mU,1800,1.784256e-04,1.476572e-02,4.376617e-05,1.022463e-02,1.169865e-01,0.000000e+00,interpolation inside training window [0,1799] min
+collocation,Ii,mU,1800,8.761267e-05,1.512751e-02,3.600485e-05,1.155798e-02,5.138950e-02,0.000000e+00,interpolation inside training window [0,1799] min
+collocation,G,mg,1800,2.637629e-04,2.964568e+00,2.830308e-04,4.875623e-01,7.915004e+01,0.000000e+00,interpolation inside training window [0,1799] min
+collocation,h1,mU,1800,1.364495e-04,1.075933e-02,3.669795e-05,8.456049e-03,4.027636e-02,0.000000e+00,interpolation inside training window [0,1799] min
+collocation,h2,mU,1800,1.270778e-04,9.713658e-03,3.929623e-05,7.975891e-03,3.266160e-02,0.000000e+00,interpolation inside training window [0,1799] min
+collocation,h3,mU,1800,1.474688e-04,1.102750e-02,5.044268e-05,8.133571e-03,4.774712e-02,0.000000e+00,interpolation inside training window [0,1799] min
+unseen_interior,Ip,mU,18191,1.789786e-04,1.484673e-02,4.400628e-05,1.028238e-02,1.158488e-01,0.000000e+00,interpolation inside training window [0,1799] min
+unseen_interior,Ii,mU,18191,8.740469e-05,1.508405e-02,3.590141e-05,1.151866e-02,5.147468e-02,0.000000e+00,interpolation inside training window [0,1799] min
+unseen_interior,G,mg,18191,1.261710e-04,1.418633e+00,1.354386e-04,4.150220e-01,5.663503e+01,0.000000e+00,interpolation inside training window [0,1799] min
+unseen_interior,h1,mU,18191,1.360347e-04,1.073359e-02,3.661017e-05,8.437532e-03,4.112231e-02,0.000000e+00,interpolation inside training window [0,1799] min
+unseen_interior,h2,mU,18191,1.268649e-04,9.691886e-03,3.920815e-05,7.958497e-03,3.266216e-02,0.000000e+00,interpolation inside training window [0,1799] min
+unseen_interior,h3,mU,18191,1.476347e-04,1.102343e-02,5.042407e-05,8.141283e-03,4.791459e-02,0.000000e+00,interpolation inside training window [0,1799] min
+unseen_near_meals,Ip,mU,2724,1.956953e-04,3.190174e-02,9.455797e-05,2.393919e-02,1.158488e-01,0.000000e+00,interpolation inside training window [0,1799] min
+unseen_near_meals,Ii,mU,2724,9.093815e-05,2.326535e-02,5.537362e-05,2.062091e-02,5.147468e-02,0.000000e+00,interpolation inside training window [0,1799] min
+unseen_near_meals,G,mg,2724,2.616527e-04,3.544743e+00,3.384209e-04,1.142833e+00,5.663503e+01,0.000000e+00,interpolation inside training window [0,1799] min
+unseen_near_meals,h1,mU,2724,1.170719e-04,1.690077e-02,5.764520e-05,1.477502e-02,4.112231e-02,0.000000e+00,interpolation inside training window [0,1799] min
+unseen_near_meals,h2,mU,2724,1.231703e-04,1.515388e-02,6.130443e-05,1.274918e-02,3.266216e-02,0.000000e+00,interpolation inside training window [0,1799] min
+unseen_near_meals,h3,mU,2724,1.951255e-04,1.951740e-02,8.927768e-05,1.606548e-02,4.791459e-02,0.000000e+00,interpolation inside training window [0,1799] min
+unseen_away_from_meals,Ip,mU,15467,1.531138e-04,8.944734e-03,2.651253e-05,7.877188e-03,2.806418e-02,0.000000e+00,interpolation inside training window [0,1799] min
+unseen_away_from_meals,Ii,mU,15467,8.561821e-05,1.312526e-02,3.123930e-05,9.915595e-03,3.850212e-02,0.000000e+00,interpolation inside training window [0,1799] min
+unseen_away_from_meals,G,mg,15467,3.638089e-05,3.924466e-01,3.746734e-05,2.868422e-01,1.819087e+00,0.000000e+00,interpolation inside training window [0,1799] min
+unseen_away_from_meals,h1,mU,15467,1.527397e-04,9.230119e-03,3.148212e-05,7.321393e-03,3.089877e-02,0.000000e+00,interpolation inside training window [0,1799] min
+unseen_away_from_meals,h2,mU,15467,1.291560e-04,8.368531e-03,3.385457e-05,7.114776e-03,2.433810e-02,0.000000e+00,interpolation inside training window [0,1799] min
+unseen_away_from_meals,h3,mU,15467,1.257547e-04,8.707992e-03,3.983263e-05,6.745699e-03,3.140027e-02,0.000000e+00,interpolation inside training window [0,1799] min
+full_domain,Ip,mU,19991,1.789291e-04,1.483946e-02,4.398471e-05,1.027718e-02,1.169865e-01,0.000000e+00,interpolation inside training window [0,1799] min
+full_domain,Ii,mU,19991,8.742345e-05,1.508797e-02,3.591073e-05,1.152220e-02,5.147468e-02,0.000000e+00,interpolation inside training window [0,1799] min
+full_domain,G,mg,19991,1.440370e-04,1.619459e+00,1.546117e-04,4.215535e-01,7.915004e+01,0.000000e+00,interpolation inside training window [0,1799] min
+full_domain,h1,mU,19991,1.360721e-04,1.073591e-02,3.661808e-05,8.439199e-03,4.112231e-02,0.000000e+00,interpolation inside training window [0,1799] min
+full_domain,h2,mU,19991,1.268841e-04,9.693849e-03,3.921609e-05,7.960063e-03,3.266216e-02,0.000000e+00,interpolation inside training window [0,1799] min
+full_domain,h3,mU,19991,1.476197e-04,1.102380e-02,5.042574e-05,8.140589e-03,4.791459e-02,0.000000e+00,interpolation inside training window [0,1799] min
+temporal_extrapolation_1799_2000,Ip,mU,2010,5.487512e-01,2.715341e+01,8.048375e-02,2.115477e+01,4.593155e+01,0.000000e+00,extrapolation beyond training window; forcing known (3 meals; next meal at 2000 not included)
+temporal_extrapolation_1799_2000,Ii,mU,2010,2.104527e-01,2.467895e+01,5.873813e-02,2.115023e+01,3.402576e+01,0.000000e+00,extrapolation beyond training window; forcing known (3 meals; next meal at 2000 not included)
+temporal_extrapolation_1799_2000,G,mg,2010,1.668908e-01,1.775289e+03,1.694889e-01,1.314953e+03,3.224435e+03,0.000000e+00,extrapolation beyond training window; forcing known (3 meals; next meal at 2000 not included)
+temporal_extrapolation_1799_2000,h1,mU,2010,3.986203e-01,1.973294e+01,6.730518e-02,1.548023e+01,4.132876e+01,0.000000e+00,extrapolation beyond training window; forcing known (3 meals; next meal at 2000 not included)
+temporal_extrapolation_1799_2000,h2,mU,2010,2.713409e-01,1.344021e+01,5.437186e-02,1.030477e+01,2.662688e+01,0.000000e+00,extrapolation beyond training window; forcing known (3 meals; next meal at 2000 not included)
+temporal_extrapolation_1799_2000,h3,mU,2010,2.057558e-01,1.019912e+01,4.665347e-02,8.581925e+00,1.750053e+01,0.000000e+00,extrapolation beyond training window; forcing known (3 meals; next meal at 2000 not included)

@@ -1,0 +1,173 @@
+{
+ "threads": 2,
+ "stage1_iters": 200,
+ "stage2_iters": 400,
+ "ckpt_every_iters": 100,
+ "torch": "2.15.0",
+ "deterministic_algorithms": false,
+ "uninterrupted_steps": 600,
+ "checkpoint_size_bytes": 450463,
+ "equivalence_with_original_trainer": {
+  "history_equal_ckpt_vs_nockpt": true,
+  "params_equal_ckpt_vs_nockpt": true,
+  "history_equal_cb047fc_vs_new": true,
+  "params_equal_cb047fc_vs_new": true
+ },
+ "interrupt_resume": {
+  "network_only_stage1_it130": {
+   "model": true,
+   "params": true,
+   "optimizer": true,
+   "optimizer_param_groups": true,
+   "scheduler": true,
+   "rng": true,
+   "history": true,
+   "iteration_counter": true,
+   "optimizer_steps": true,
+   "data_hashes": true,
+   "all_bitwise_equal": true,
+   "steps_a": 600,
+   "steps_b": 600,
+   "checkpoints_at_interruption": [
+    "ckpt_periodic_s1_it0000100.pt"
+   ],
+   "resume_log": [
+    "resumed from ckpt_periodic_s1_it0000100.pt: stage 1 it 100"
+   ]
+  },
+  "stage_transition_stage2_it10": {
+   "model": true,
+   "params": true,
+   "optimizer": true,
+   "optimizer_param_groups": true,
+   "scheduler": true,
+   "rng": true,
+   "history": true,
+   "iteration_counter": true,
+   "optimizer_steps": true,
+   "data_hashes": true,
+   "all_bitwise_equal": true,
+   "steps_a": 600,
+   "steps_b": 600,
+   "checkpoints_at_interruption": [
+    "ckpt_periodic_s1_it0000100.pt",
+    "ckpt_stage1_end.pt"
+   ],
+   "resume_log": [
+    "resumed from ckpt_stage1_end.pt: stage 2 it 0"
+   ]
+  },
+  "joint_stage2_it275": {
+   "model": true,
+   "params": true,
+   "optimizer": true,
+   "optimizer_param_groups": true,
+   "scheduler": true,
+   "rng": true,
+   "history": true,
+   "iteration_counter": true,
+   "optimizer_steps": true,
+   "data_hashes": true,
+   "all_bitwise_equal": true,
+   "steps_a": 600,
+   "steps_b": 600,
+   "checkpoints_at_interruption": [
+    "ckpt_periodic_s1_it0000100.pt",
+    "ckpt_periodic_s2_it0000100.pt",
+    "ckpt_periodic_s2_it0000200.pt",
+    "ckpt_stage1_end.pt"
+   ],
+   "resume_log": [
+    "resumed from ckpt_periodic_s2_it0000200.pt: stage 2 it 200"
+   ]
+  }
+ },
+ "sigkill_resume": {
+  "model": true,
+  "params": true,
+  "optimizer": true,
+  "optimizer_param_groups": true,
+  "scheduler": true,
+  "rng": true,
+  "history": true,
+  "iteration_counter": true,
+  "optimizer_steps": true,
+  "data_hashes": true,
+  "all_bitwise_equal": true,
+  "steps_a": 600,
+  "steps_b": 600,
+  "files_after_kill": [
+   "ckpt_periodic_s2_it0000255.json",
+   "ckpt_periodic_s2_it0000255.pt",
+   "ckpt_stage1_end.json",
+   "ckpt_stage1_end.pt"
+  ],
+  "resume_log": [
+   "resumed from ckpt_periodic_s2_it0000255.pt: stage 2 it 255"
+  ],
+  "killed": true,
+  "tmp_files_left": []
+ },
+ "corrupted_newest_checkpoint": {
+  "model": true,
+  "params": true,
+  "optimizer": true,
+  "optimizer_param_groups": true,
+  "scheduler": true,
+  "rng": true,
+  "history": true,
+  "iteration_counter": true,
+  "optimizer_steps": true,
+  "data_hashes": true,
+  "all_bitwise_equal": true,
+  "steps_a": 600,
+  "steps_b": 600,
+  "corrupted_file": "ckpt_periodic_s2_it0000200.pt",
+  "rejected": "ckpt_periodic_s2_it0000200.pt: SHA-256 or size mismatch (corrupted or truncated)",
+  "resume_log": [
+   "skipping invalid checkpoint: ckpt_periodic_s2_it0000200.pt: SHA-256 or size mismatch (corrupted or truncated)",
+   "resumed from ckpt_periodic_s2_it0000100.pt: stage 2 it 100"
+  ]
+ },
+ "test2_joint_stage2_it275": {
+  "model": true,
+  "params": true,
+  "optimizer": true,
+  "optimizer_param_groups": true,
+  "scheduler": true,
+  "rng": true,
+  "history": true,
+  "iteration_counter": true,
+  "optimizer_steps": true,
+  "data_hashes": true,
+  "all_bitwise_equal": true,
+  "steps_a": 600,
+  "steps_b": 600
+ },
+ "extension_250_to_400": {
+  "model": true,
+  "params": true,
+  "optimizer": true,
+  "optimizer_param_groups": true,
+  "scheduler": true,
+  "rng": true,
+  "history": true,
+  "iteration_counter": true,
+  "optimizer_steps": true,
+  "data_hashes": true,
+  "all_bitwise_equal": true,
+  "steps_a": 600,
+  "steps_b": 600,
+  "log": [
+   "extending <repo>/runs/_checkpoint_validation/short/ckpt_final.pt from stage 2 it 250 to 400; source hashes unchanged"
+  ]
+ },
+ "checkpoint_write_seconds": [
+  0.0026321670011384413,
+  0.0016814160044305027,
+  0.0017773329964256845,
+  0.0017174169988720678,
+  0.0015994999994290993
+ ],
+ "wall_s": 83.75989770889282
+}

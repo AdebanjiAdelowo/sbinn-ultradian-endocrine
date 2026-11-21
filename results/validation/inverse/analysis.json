@@ -1,0 +1,173 @@
+{
+ "late_drift": {
+  "A": {
+   "max_abs_change_per_100k_rel_to_truth": 0.19029084022203127,
+   "largest": [
+    "tp",
+    "E",
+    "U0",
+    "ti",
+    "Rm"
+   ],
+   "toward_truth": {
+    "E": true,
+    "tp": true,
+    "ti": true,
+    "td": true,
+    "k": true,
+    "Rm": true,
+    "a1": true,
+    "C1": true,
+    "C2": false,
+    "C4": true,
+    "C5": true,
+    "Ub": true,
+    "U0": true,
+    "Um": true,
+    "Rg": true,
+    "alpha": true,
+    "beta": true
+   }
+  },
+  "B": {
+   "max_abs_change_per_100k_rel_to_truth": 0.19306462693294257,
+   "largest": [
+    "tp",
+    "Rm",
+    "U0",
+    "E",
+    "C4"
+   ],
+   "toward_truth": {
+    "E": true,
+    "tp": true,
+    "ti": true,
+    "td": true,
+    "k": true,
+    "Rm": true,
+    "a1": true,
+    "C1": true,
+    "C2": false,
+    "C4": true,
+    "C5": true,
+    "Ub": true,
+    "U0": true,
+    "Um": true,
+    "Rg": true,
+    "alpha": true,
+    "beta": true
+   }
+  },
+  "C": {
+   "max_abs_change_per_100k_rel_to_truth": 0.1828429283736509,
+   "largest": [
+    "Rm",
+    "U0",
+    "C4",
+    "Um",
+    "beta"
+   ],
+   "toward_truth": {
+    "E": false,
+    "tp": true,
+    "ti": true,
+    "td": false,
+    "k": true,
+    "Rm": true,
+    "a1": true,
+    "C1": true,
+    "C2": false,
+    "C4": true,
+    "C5": true,
+    "Ub": true,
+    "U0": true,
+    "Um": true,
+    "Rg": true,
+    "alpha": true,
+    "beta": true
+   }
+  },
+  "D": {
+   "max_abs_change_per_100k_rel_to_truth": 0.1975059394854239,
+   "largest": [
+    "ti",
+    "Vi",
+    "U0",
+    "E",
+    "C4"
+   ],
+   "toward_truth": {
+    "Vp": true,
+    "Vi": true,
+    "Vg": false,
+    "E": true,
+    "tp": true,
+    "ti": true,
+    "td": true,
+    "k": true,
+    "Rm": false,
+    "a1": true,
+    "C1": true,
+    "C2": false,
+    "C4": true,
+    "C5": false,
+    "Ub": true,
+    "U0": true,
+    "Um": true,
+    "Rg": true,
+    "alpha": true,
+    "beta": true
+   }
+  }
+ },
+ "C2_saturation": {
+  "C2_true": 144.0,
+  "C2_converged_mean_ABCD": 35.01613372285427,
+  "C2_converged_values": {
+   "A": 34.89601712818378,
+   "B": 34.73379837527795,
+   "C": 34.77788530727708,
+   "D": 35.65683408067827
+  },
+  "G_over_C2Vg_min_at_truth": 5.752980427779678,
+  "f2_max_abs_change_mg_per_min": 0.22847823484534047,
+  "f2_change_relative_to_Ub": 0.003173308817296395,
+  "trajectory_rel_l2_change_if_only_C2_replaced": {
+   "Ip": 0.0005378575091685685,
+   "Ii": 0.00035433541972253787,
+   "G": 0.00026773442880192577,
+   "h1": 0.000491859734816517,
+   "h2": 0.0004506403977333884,
+   "h3": 0.0004141587421156072
+  }
+ },
+ "paper_test1_rel_err": {
+  "median": 0.051999999999999956,
+  "max": 0.6347222222222223,
+  "per_param": {
+   "E": 0.0449999999999999,
+   "tp": 0.09666666666666668,
+   "ti": 0.03400000000000006,
+   "td": 0.016666666666666607,
+   "k": 0.004400000000000098,
+   "Rm": 0.11004784688995216,
+   "a1": 0.006060606060606067,
+   "C1": 0.07,
+   "C2": 0.6347222222222223,
+   "C4": 0.16125000000000006,
+   "C5": 0.030769230769230795,
+   "Ub": 0.05138888888888893,
+   "U0": 0.15999999999999992,
+   "Um": 0.12222222222222222,
+   "Rg": 0.011111111111111112,
+   "alpha": 0.051999999999999956,
+   "beta": 0.07787810383747172,
+   "k_vs_0.0083": 0.00843373493975911
+  }
+ },
+ "this_study_test1_median_rel_err": {
+  "A": 0.030553038156281628,
+  "B": 0.04369618281748425,
+  "C": 0.06446186891244225
+ }
+}

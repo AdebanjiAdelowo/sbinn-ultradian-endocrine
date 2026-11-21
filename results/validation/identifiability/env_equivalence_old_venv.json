@@ -1,0 +1,26 @@
+{
+ "python": "3.12.2 | packaged by conda-forge | (main, Feb 16 2024, 20:54:21) [Clang 16.0.6 ]",
+ "prefix": "<repo>/.venv",
+ "torch": "2.15.0",
+ "numpy": "2.5.5",
+ "forward_replay_2000": {
+  "bitwise_equal": true,
+  "wall_s": 21.442392826080322
+ },
+ "inverse_stage1_replay_2000": {
+  "bitwise_equal": true,
+  "wall_s": 14.744654893875122
+ },
+ "stage2_resume_595k_to_600k": {
+  "model": true,
+  "params": true,
+  "optimizer": true,
+  "history": true,
+  "steps": true,
+  "all_bitwise_equal": true,
+  "log": [
+   "resumed from ckpt_periodic_s2_it0595000.pt: stage 2 it 595000"
+  ],
+  "wall_s": 65.69047713279724
+ }
+}

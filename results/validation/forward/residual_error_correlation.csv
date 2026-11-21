@@ -1,0 +1,7 @@
+state,n_bins_30min,spearman_rms_residual_vs_rms_error,spearman_cumulative_abs_residual_vs_rms_error
+Ip,60,5.752709e-01,-1.158099e-01
+Ii,60,6.281189e-01,-4.762990e-01
+G,60,6.290081e-01,-3.874965e-01
+h1,60,6.941373e-01,-3.977772e-01
+h2,60,2.175604e-01,1.939983e-01
+h3,60,4.824674e-01,-3.430397e-01

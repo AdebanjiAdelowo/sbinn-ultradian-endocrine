@@ -1,0 +1,25 @@
+{
+ "provisional": false,
+ "runs": {
+  "A": {
+   "name": "m3A_t1_center",
+   "checkpoint": "runs/m3A_t1_center/checkpoints/ckpt_final.pt",
+   "kind": "final"
+  },
+  "B": {
+   "name": "m3B_t1_random_s0",
+   "checkpoint": "runs/m3B_t1_random_s0/checkpoints/ckpt_final.pt",
+   "kind": "final"
+  },
+  "C": {
+   "name": "m3C_t1_random_s1",
+   "checkpoint": "runs/m3C_t1_random_s1/checkpoints/ckpt_final.pt",
+   "kind": "final"
+  },
+  "D": {
+   "name": "m3D_t2_random_s0",
+   "checkpoint": "runs/m3D_t2_random_s0/checkpoints/ckpt_final.pt",
+   "kind": "final"
+  }
+ }
+}

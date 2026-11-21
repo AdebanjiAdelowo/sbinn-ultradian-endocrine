@@ -1,0 +1,65 @@
+# Git state before Milestone 4 (2026-11-17 21:01:29 CET)
+HEAD: cb047fca793944976c9917e0f7e0c93a950741bc
+cb047fc SBINN for the ultradian glucose-insulin model: model, network, training, tests
+## status
+ M README.md
+ M docs/STATUS.md
+ M scripts/run_experiment.py
+ M src/sbinn_ultradian/sbinn.py
+?? docs/audit/
+?? results/
+?? scripts/checkpoint_recovery_check.py
+?? scripts/compare_interrupted_logs.py
+?? scripts/evaluate_inverse.py
+?? scripts/forward_figures.py
+?? scripts/forward_replay_check.py
+?? scripts/inverse_analysis.py
+?? scripts/inverse_figures.py
+?? scripts/launch_m3.sh
+?? scripts/validate_forward.py
+?? src/sbinn_ultradian/checkpoint.py
+?? src/sbinn_ultradian/evaluation.py
+?? tests/test_checkpoint.py
+?? tests/test_forward_validation.py
+## diff stat vs HEAD
+ README.md                    |  76 +++++++++++++++++++----
+ docs/STATUS.md               |  82 ++++++++++++++++++++++++-
+ scripts/run_experiment.py    |  56 +++++++++++++----
+ src/sbinn_ultradian/sbinn.py | 142 ++++++++++++++++++++++++++++++++++++++++---
+ 4 files changed, 320 insertions(+), 36 deletions(-)
+## sha256 of tracked-modified and untracked source files
+ce1ca837891ace695b95548841f7daf887081a620c9f365f4a8c98fdca64e9a6  README.md
+85efe61676186fa4d3f5863824ae9d427c9836222913034e9d7759666c21a666  docs/STATUS.md
+baed4841a856e9e219df3728976de9690e3b7980ca4e38805d116f44149cfcc6  scripts/run_experiment.py
+a689ec42a1408df18932abe37e4b4cbb586ac374f2165c767f90dae557424654  src/sbinn_ultradian/sbinn.py
+a4146048b2591ecbaa77319597fda12ca2a0e9f9e7cc4fc4d0a3e8371367ff63  scripts/checkpoint_recovery_check.py
+824e39b566fdea1558b1ce126c7b0d558669134de4221f6fa053e30972e8b2b0  scripts/compare_interrupted_logs.py
+1c893f77475df0340150da53e84156bf251c1fc080b65cb88c6c1bc14860ef4f  scripts/evaluate_inverse.py
+abf9b4f854f9dc4eb57175062b05bab1c94574f820870ef2f4aae2985d8b8b1c  scripts/forward_figures.py
+763acf183d371510e48ff75ea9fa05423991c85d6e4fa49f34e8dc67b37da2bd  scripts/forward_replay_check.py
+b25e412e9ad55414961b5bde233a4055e3eeeef4d8c0b94e3a2265d2c2088ffc  scripts/inverse_analysis.py
+27648a9099ed91e982ea270a833ed75ba8a085ce0c598243cbacba3c3c71cbb4  scripts/inverse_figures.py
+d28da1f079c2cf74f01fbedf44af9c30d5d9f50c35a0e5386e40d361fea0e4c1  scripts/launch_m3.sh
+057ca6c2286a6b96701e5e3b1d5a9e4982ecbdf213e5fab83db0107731b5fa1f  scripts/validate_forward.py
+fcfd1e1b678227ebe2d8efb6d3c94b3d5ff8d78831a69b65b204d870dd1d6572  src/sbinn_ultradian/checkpoint.py
+b42843b57f76749b895b511e07bdaef20ab1d8d8f8a29c055877154943dc569e  src/sbinn_ultradian/evaluation.py
+0e573910314fa550daaa4bedf9af31e82060a19c14a14df09c231a18839270ab  tests/test_checkpoint.py
+655d84fbe9b414686ac70d8fd11c0c9fdefe611fd0ee5f76cef332d3bd6df338  tests/test_forward_validation.py
+e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855  src/sbinn_ultradian/__init__.py
+fcfd1e1b678227ebe2d8efb6d3c94b3d5ff8d78831a69b65b204d870dd1d6572  src/sbinn_ultradian/checkpoint.py
+b42843b57f76749b895b511e07bdaef20ab1d8d8f8a29c055877154943dc569e  src/sbinn_ultradian/evaluation.py
+f1f632660a7d9f0706366a3537d0b9e14b0e0154f0881b6f993374968fbf0955  src/sbinn_ultradian/model.py
+a689ec42a1408df18932abe37e4b4cbb586ac374f2165c767f90dae557424654  src/sbinn_ultradian/sbinn.py
+a4146048b2591ecbaa77319597fda12ca2a0e9f9e7cc4fc4d0a3e8371367ff63  scripts/checkpoint_recovery_check.py
+824e39b566fdea1558b1ce126c7b0d558669134de4221f6fa053e30972e8b2b0  scripts/compare_interrupted_logs.py
+1c893f77475df0340150da53e84156bf251c1fc080b65cb88c6c1bc14860ef4f  scripts/evaluate_inverse.py
+abf9b4f854f9dc4eb57175062b05bab1c94574f820870ef2f4aae2985d8b8b1c  scripts/forward_figures.py
+763acf183d371510e48ff75ea9fa05423991c85d6e4fa49f34e8dc67b37da2bd  scripts/forward_replay_check.py
+b25e412e9ad55414961b5bde233a4055e3eeeef4d8c0b94e3a2265d2c2088ffc  scripts/inverse_analysis.py
+27648a9099ed91e982ea270a833ed75ba8a085ce0c598243cbacba3c3c71cbb4  scripts/inverse_figures.py
+885c966e884385f1575b96fcd0ab275cb3e0d7510fcda2e96c7c42d6a01effaa  scripts/make_figures.py
+baed4841a856e9e219df3728976de9690e3b7980ca4e38805d116f44149cfcc6  scripts/run_experiment.py
+057ca6c2286a6b96701e5e3b1d5a9e4982ecbdf213e5fab83db0107731b5fa1f  scripts/validate_forward.py
+0e573910314fa550daaa4bedf9af31e82060a19c14a14df09c231a18839270ab  tests/test_checkpoint.py
+655d84fbe9b414686ac70d8fd11c0c9fdefe611fd0ee5f76cef332d3bd6df338  tests/test_forward_validation.py
+a2643c97ba7c971780622ba60d2cbd0e856455e60c267e862ea24dbc63dda8ce  tests/test_model.py

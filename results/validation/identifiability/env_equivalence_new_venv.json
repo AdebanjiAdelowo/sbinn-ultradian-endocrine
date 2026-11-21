@@ -1,0 +1,26 @@
+{
+ "python": "3.12.2 (main, Feb 25 2024, 03:55:42) [Clang 17.0.6 ]",
+ "prefix": "~/.virtualenvs/sbinn-ultradian-endocrine",
+ "torch": "2.15.0",
+ "numpy": "2.5.5",
+ "forward_replay_2000": {
+  "bitwise_equal": true,
+  "wall_s": 13.397105932235718
+ },
+ "inverse_stage1_replay_2000": {
+  "bitwise_equal": true,
+  "wall_s": 11.28458309173584
+ },
+ "stage2_resume_595k_to_600k": {
+  "model": true,
+  "params": true,
+  "optimizer": true,
+  "history": true,
+  "steps": true,
+  "all_bitwise_equal": true,
+  "log": [
+   "resumed from ckpt_periodic_s2_it0595000.pt: stage 2 it 595000"
+  ],
+  "wall_s": 41.036592960357666
+ }
+}

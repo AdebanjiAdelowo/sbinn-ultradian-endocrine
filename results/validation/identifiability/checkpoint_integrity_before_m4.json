@@ -1,0 +1,22 @@
+{
+ "runs/m3A_t1_center/checkpoints/ckpt_final.pt": "OK stage 2 it 600000 kind final",
+ "runs/m3A_t1_center/checkpoints/ckpt_periodic_s2_it0585000.pt": "OK stage 2 it 585000 kind periodic",
+ "runs/m3A_t1_center/checkpoints/ckpt_periodic_s2_it0590000.pt": "OK stage 2 it 590000 kind periodic",
+ "runs/m3A_t1_center/checkpoints/ckpt_periodic_s2_it0595000.pt": "OK stage 2 it 595000 kind periodic",
+ "runs/m3A_t1_center/checkpoints/ckpt_stage1_end.pt": "OK stage 2 it 0 kind stage_transition",
+ "runs/m3B_t1_random_s0/checkpoints/ckpt_final.pt": "OK stage 2 it 600000 kind final",
+ "runs/m3B_t1_random_s0/checkpoints/ckpt_periodic_s2_it0585000.pt": "OK stage 2 it 585000 kind periodic",
+ "runs/m3B_t1_random_s0/checkpoints/ckpt_periodic_s2_it0590000.pt": "OK stage 2 it 590000 kind periodic",
+ "runs/m3B_t1_random_s0/checkpoints/ckpt_periodic_s2_it0595000.pt": "OK stage 2 it 595000 kind periodic",
+ "runs/m3B_t1_random_s0/checkpoints/ckpt_stage1_end.pt": "OK stage 2 it 0 kind stage_transition",
+ "runs/m3C_t1_random_s1/checkpoints/ckpt_final.pt": "OK stage 2 it 600000 kind final",
+ "runs/m3C_t1_random_s1/checkpoints/ckpt_periodic_s2_it0585000.pt": "OK stage 2 it 585000 kind periodic",
+ "runs/m3C_t1_random_s1/checkpoints/ckpt_periodic_s2_it0590000.pt": "OK stage 2 it 590000 kind periodic",
+ "runs/m3C_t1_random_s1/checkpoints/ckpt_periodic_s2_it0595000.pt": "OK stage 2 it 595000 kind periodic",
+ "runs/m3C_t1_random_s1/checkpoints/ckpt_stage1_end.pt": "OK stage 2 it 0 kind stage_transition",
+ "runs/m3D_t2_random_s0/checkpoints/ckpt_final.pt": "OK stage 2 it 600000 kind final",
+ "runs/m3D_t2_random_s0/checkpoints/ckpt_periodic_s2_it0585000.pt": "OK stage 2 it 585000 kind periodic",
+ "runs/m3D_t2_random_s0/checkpoints/ckpt_periodic_s2_it0590000.pt": "OK stage 2 it 590000 kind periodic",
+ "runs/m3D_t2_random_s0/checkpoints/ckpt_periodic_s2_it0595000.pt": "OK stage 2 it 595000 kind periodic",
+ "runs/m3D_t2_random_s0/checkpoints/ckpt_stage1_end.pt": "OK stage 2 it 0 kind stage_transition"
+}

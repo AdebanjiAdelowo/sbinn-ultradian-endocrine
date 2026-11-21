@@ -1,0 +1,26 @@
+{
+ "m3A_t1_center": {
+  "interrupted_run": "inv_t1_center",
+  "old_lines": 58,
+  "new_lines": 63,
+  "compared": 58,
+  "last_compared": [
+   2,
+   550000
+  ],
+  "identical_printed_values": true,
+  "mismatches": []
+ },
+ "m3B_t1_random_s0": {
+  "interrupted_run": "inv_t1_random_s0",
+  "old_lines": 41,
+  "new_lines": 63,
+  "compared": 41,
+  "last_compared": [
+   2,
+   380000
+  ],
+  "identical_printed_values": true,
+  "mismatches": []
+ }
+}
