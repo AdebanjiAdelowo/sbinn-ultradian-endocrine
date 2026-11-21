@@ -1,0 +1,128 @@
+\documentclass[landscape]{article}
+\usepackage{amsmath,amssymb,xcolor}
+\usepackage[margin=1in]{geometry}
+\pagestyle{empty}
+\begin{document}
+\section*{Slide 1}
+\[t\in\{0,1799\}\ \mathrm{min}\]
+\section*{Slide 2}
+\(10^{-4}\)\quad
+\(L^2\)\quad
+\(C_2\)\quad
+\par
+\[\varepsilon_s=\frac{\lVert\hat x_s-x_s\rVert_2}{\lVert x_s\rVert_2}\le1.8\times10^{-4}\]
+\[C_2\colon\ 34.65\ \text{vs.}\ 144\]
+\section*{Slide 3}
+\[\begin{aligned}
+\frac{\mathrm d I_p}{\mathrm dt}&=f_1(G)-E\left(\frac{I_p}{V_p}-\frac{I_i}{V_i}\right)-\frac{I_p}{t_p}\\[6pt]
+\frac{\mathrm d I_i}{\mathrm dt}&=E\left(\frac{I_p}{V_p}-\frac{I_i}{V_i}\right)-\frac{I_i}{t_i}\\[6pt]
+\frac{\mathrm d G}{\mathrm dt}&=f_4(h_3)+I_G(t)-f_2(G)-f_3(I_i)G\\[6pt]
+\frac{\mathrm d h_1}{\mathrm dt}&=\frac{I_p-h_1}{t_d},\quad
+\frac{\mathrm d h_2}{\mathrm dt}=\frac{h_1-h_2}{t_d},\quad
+\frac{\mathrm d h_3}{\mathrm dt}=\frac{h_2-h_3}{t_d}
+\end{aligned}\]
+\[\begin{aligned}
+f_2(G)&=U_b\bigl(1-e^{-G/(C_2V_g)}\bigr) &&\text{insulin-independent uptake}\\[5pt]
+f_1,\ f_3,\ f_4&\colon\ \text{secretion, insulin-dependent uptake, hepatic production}\\[5pt]
+I_G(t)&=\sum_j m_j k e^{k(t_j-t)}H(t-t_j) &&m_j\ [\mathrm{mg}],\ t_j\ [\mathrm{min}]
+\end{aligned}\]
+\(h_1\)\quad
+\(h_2\)\quad
+\(h_3\)\quad
+\(f_2\)\quad
+\(C_2\)\quad
+\(f_3\)\quad
+\(f_1\)\quad
+\(f_4\)\quad
+\par
+\[f_1(G)=\frac{R_m}{1+\exp(-G/(V_gC_1)+a_1)}\]
+\[f_3(I_i)=\frac{1}{C_3V_g}\left(U_0+\frac{U_m}{1+(\kappa I_i)^{-\beta}}\right),\quad\kappa=\frac{1/V_i+1/(Et_i)}{C_4}\]
+\[f_4(h_3)=\frac{R_g}{1+\exp[\alpha(h_3/(C_5V_p)-1)]},\quad H(0)=\tfrac12\]
+\[(t_j,m_j)\in\{(300,60),(650,40),(1100,50)\}\ (\mathrm{min},\mathrm g)\]
+\section*{Slide 4}
+\[\begin{aligned}
+\hat{\mathbf x}(t)&=\mathbf x(0)+\frac{t}{T}[\mathbf x(T)-\mathbf x(0)]
++\tanh(t)\tanh(T-t)\boldsymbol{\gamma}\odot\mathbf N(t;\mathbf w)\\[5pt]
+r_s(t)&=\frac{\mathrm d\hat x_s}{\mathrm dt}(t)-f_s(\hat{\mathbf x}(t),t;\boldsymbol\theta)\\[5pt]
+\mathcal L(\mathbf w,\boldsymbol\theta)&=
+\sum_{s=1}^{6}\lambda_s\frac{1}{N_c}\sum_{n=1}^{N_c}r_s(t_n)^2
++\lambda_{\mathrm d}\frac{1}{N_o}\sum_{i=1}^{N_o}\bigl[\hat G(t_i)-G_i^{\mathrm{obs}}\bigr]^2
+\end{aligned}\]
+\(h_1\)\quad
+\(h_2\)\quad
+\(h_3\)\quad
+\(10^{-2}\)\quad
+\(10^{-3}\)\quad
+\par
+\[\theta_j=\theta_j^{\min}+(\theta_j^{\max}-\theta_j^{\min})\frac{1+\tanh z_j}{2}\]
+\[\tilde t=0.01t,\quad\sin(\ell\tilde t),\quad\ell=1,\ldots,5\]
+\[(\lambda_1,\ldots,\lambda_6)=(1,1,10^{-2},1,1,1),\quad\lambda_{\mathrm d}=10^{-2}\]
+\[\boldsymbol\gamma=(1,1,100,1,1,1),\quad T=1799\ \mathrm{min},\quad N_c=1800,\quad N_o=362\]
+\section*{Slide 5}
+\(h_1\)\quad
+\(h_3\)\quad
+\par
+\[\hat{\mathbf x}(0)=\mathbf x(0),\quad \hat{\mathbf x}(T)=\mathbf x(T)\ \text{(inverse only for the terminal state)}\]
+\[\hat{\mathbf x}_{\mathrm{fwd}}(t)=\mathbf x(0)+\tanh(t/10)\boldsymbol\gamma_{\mathrm{fwd}}\odot\mathbf N(t;\mathbf w)\]
+\[\boldsymbol\gamma_{\mathrm{fwd}}=(100,100,3000,100,100,100)\]
+\section*{Slide 6}
+\(10^{-4}\)\quad
+\(10^{-12}\)\quad
+\(10^{-7}\)\quad
+\(L^2\)\quad
+\par
+\[\mathrm{rtol}=10^{-13},\quad\mathrm{atol}=\mathrm{rtol}\,(100,100,10^4,100,100,100)\]
+\[\varepsilon_s=\frac{\lVert\hat x_s-x_s\rVert_2}{\lVert x_s\rVert_2}\]
+\section*{Slide 7}
+\(C_2\)\quad
+\(t_p\)\quad
+\par
+\[e_j=\frac{|\hat\theta_j-\theta_j^\ast|}{\theta_j^\ast}\]
+\section*{Slide 8}
+\[\Delta(n)=\max_j\frac{|\theta_j^{(n)}-\theta_j^{(n-50\,000)}|}{|\theta_j^{(n)}|}\le0.01\]
+\[0\in\mathrm{CI}_{95\%}(b_{\mathrm{total}})\cap\mathrm{CI}_{95\%}(b_{\mathrm{data}})\]
+\section*{Slide 9}
+\(L^2\)\quad
+\(10^{-2}\)\quad
+\(10^{-3}\)\quad
+\(10^{-4}\)\quad
+\(C_2\)\quad
+\par
+\[\Delta\colon\ 9.5\%\to 2.6\%\to 0.87\%\]
+\section*{Slide 10}
+\(C_2\)\quad
+\(10^{-6}\)\quad
+\(\sigma_1\)\quad
+\(10^{4}\)\quad
+\(f_2\)\quad
+\par
+\[S_{ij}=\frac{1}{\sqrt{362}\,G_{\mathrm{ref}}}\frac{\partial G(t_i;\boldsymbol\theta)}{\partial\ln\theta_j}\]
+\[\#\{m:\sigma_m>10^{-6}\sigma_1\}=17,\quad\sigma_1/\sigma_{17}\approx2.5\times10^4\]
+\[u=G/(C_2V_g),\quad\partial f_2/\partial\ln C_2=-U_bu e^{-u}\]
+\section*{Slide 11}
+\(t_p\)\quad
+\(C_2\)\quad
+\par
+\[P_q(c)=\left(\frac{1}{362}\sum_{i=1}^{362}[G(t_i;\hat{\boldsymbol\theta}_q(c))-G_i^{\mathrm{obs}}]^2\right)^{1/2},\quad q\in\{C_2,t_p\}\]
+\section*{Slide 12}
+\(L^2\)\quad
+\(10^{-3}\)\quad
+\(10^{-4}\)\quad
+\(C_2\)\quad
+\par
+\[\mathbf x(1799),\quad (t_j,m_j)=(2000\ \mathrm{min},100\ \mathrm g)\]
+\section*{Slide 13}
+\(C_2\)\quad
+\(10^{-7}\)\quad
+\par
+\[\frac{\partial\mathbf x}{\partial\ln\theta_j}\approx\frac{\operatorname{Im}\mathbf x(\theta_j e^{\mathrm i h})}{h},\quad h=10^{-20}\]
+\section*{Slide 14}
+\(L^2\)\quad
+\(10^{-4}\)\quad
+\(10^{-3}\)\quad
+\(C_2\)\quad
+\(f_2\)\quad
+\par
+\[C_2\approx34.65,\quad C_2^\ast=144\]
+\section*{Slide 15}
+\end{document}
