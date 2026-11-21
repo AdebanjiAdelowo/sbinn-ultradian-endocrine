@@ -14,7 +14,7 @@ Detailed reports are in `docs/audit/`. Provenance of the published result files 
 - Authors' public code: `lu-group/sbinn` at commit `2d2639a` (Apache-2.0), files
   `sbinn/data_generation.py` and `sbinn/sbinn_tf.py`. It accompanies a 2023 book chapter
   (Daneker et al., Methods Mol Biol 2634: 87-105) and is not verified to be the code used for the
-  2020 paper. It was used for nominal values (Um = 90), units (states are amounts in mU and mg;
+  2020 paper. It was used for nominal values ($U_m = 90$), units (states are amounts in mU and mg;
   meals in mg), search ranges and the training schedule. No code was copied from it.
 
 ## Design decisions
@@ -22,17 +22,17 @@ Detailed reports are in `docs/audit/`. Provenance of the published result files 
 |---|---|---|
 | Framework | Own PyTorch implementation (no DeepXDE) | Full control and transparency |
 | Derivatives | Forward-mode `torch.func.jvp`, one pass for all 6 outputs | About 6x cheaper than 6 reverse passes; tested against autograd |
-| Network | features [t~, sin(k t~)], k = 1..5, t~ = 0.01 t; 3 x 128 swish | Paper Tables 1 and 2, reference code |
+| Network | features $[\tilde t,\sin(\tilde t),\ldots,\sin(5\tilde t)]$ with $\tilde t=0.01t$; 3 x 128 swish | Paper Tables 1 and 2, reference code |
 | Inverse output transform | Hard constraint at T0 = 0 and T1 = 1799 (full state) | Paper's auxiliary loss (Eq. 6), as in the reference code |
-| Forward output transform | x0 + tanh(t/10) s N(t); only x(0) imposed | A forward problem must not use x(T1) |
-| Loss weights | ODE [1, 1, 1e-2, 1, 1, 1], data 1e-2 | Reference code |
-| Schedule | 10k data-only steps, then 600k joint Adam steps, lr 1e-3 | Paper Table 1 lists 2,000 + 600,000; reference code uses 10,000 + up to 1,000,000 |
+| Forward output transform | $\mathbf{x}(0)+\tanh(t/10)\boldsymbol{\gamma}\odot\mathbf N(t)$; only $x(0)$ imposed | A forward problem must not use x(T1) |
+| Loss weights | ODE [1, 1, $10^{-2}$, 1, 1, 1], data $10^{-2}$ | Reference code |
+| Schedule | 10k data-only steps, then 600k joint Adam steps, lr $10^{-3}$ | Paper Table 1 lists 2,000 + 600,000; reference code uses 10,000 + up to 1,000,000 |
 | Observations | 360 random G samples plus both endpoints, t in [0, 1799] | Paper Fig 7, reference code |
 
 ## Initialisation finding
 The reference code initialises every raw parameter at 0, the centre of its search range. Because
 the ranges are centred on the truth, 15 of 17 Test 1 parameters start at the ground truth to
-float32 precision in the reference code (k 0.40% off, td 4.17% off), and 16 of 17 in this
+float32 precision in the reference code (k 0.40% off, $t_d$ 4.17% off), and 16 of 17 in this
 project's `center` mode (k bounds built from 1/120). Centred runs therefore test stability at the
 answer, not recovery; random initialisation (uniform in the inner 80% of each range) is the main
 test. Details: `docs/audit/PARAMETER_INITIALIZATION_AUDIT.md`.
@@ -56,9 +56,9 @@ Documents: `docs/audit/MILESTONE_1_AUDIT.md`, `docs/audit/REFERENCE_COMPARISON.m
 `docs/audit/PARAMETER_INITIALIZATION_AUDIT.md`. Reference pinned at
 `lu-group/sbinn@2d2639a83e799fed32ee0a2d805ac5e87e38915e`.
 - Model, residual and derivatives verified (simulator vs the authors' data generator within
-  1.0e-7 relative).
-- No critical findings. High: the inverse runs also use the full true state at t = 0 and
-  t = 1799; the centred run is replication-only; the initialisation wording above was corrected.
+  $1.0\times 10^{-7}$ relative).
+- No critical findings. High: the inverse runs also use the full true state at $t = 0$ and
+  $t = 1799$; the centred run is replication-only; the initialisation wording above was corrected.
 - Medium items addressed in the locked protocol: k bounds (1/120 vs 0.0083), the 10k + 600k
   schedule, Test 2 volume bounds (an assumption), evaluation beyond the training grid.
 
@@ -66,11 +66,11 @@ Documents: `docs/audit/MILESTONE_1_AUDIT.md`, `docs/audit/REFERENCE_COMPARISON.m
 Documents: `docs/audit/MILESTONE_2_FORWARD_VALIDATION.md`,
 `docs/audit/FORWARD_NUMERICAL_REFERENCE.md`, `docs/audit/FORWARD_REPRODUCIBILITY.md`.
 Data and figures: `results/validation/forward/`.
-- Reference: DOP853 at rtol 1e-13 with restarts at meals; a Radau cross-check agrees to within
-  4.8e-12.
-- Forward SBINN: initial condition exact by construction; relative L2 at 18,191 unseen interior
-  times 8.7e-5 (Ii) to 1.8e-4 (Ip), G 1.3e-4, equal to the collocation-point errors. Largest
-  error: G, 79 mg at the meal kink t = 300. Unseen times are interpolation inside [0, 1799];
+- Reference: DOP853 at rtol $10^{-13}$ with restarts at meals; a Radau cross-check agrees to within
+  $4.8\times 10^{-12}$.
+- Forward SBINN: initial condition exact by construction; relative $L^2$ at 18,191 unseen interior
+  times $8.7\times 10^{-5}$ ($I_i$) to $1.8\times 10^{-4}$ ($I_p$), G $1.3\times 10^{-4}$, equal to the collocation-point errors. Largest
+  error: G, 79 mg at the meal kink $t = 300$. Unseen times are interpolation inside [0, 1799];
   beyond 1799 the forward network fails (17% to 55%).
 - Residuals away from meals: 0.07% to 0.21% of the RMS right-hand side.
 - Determinism replay bitwise equal for 2,000 iterations.
@@ -80,11 +80,11 @@ Report: `docs/audit/MILESTONE_3_INVERSE_REPRODUCTION.md`; data: `results/validat
 - Runs: A (Test 1, centred), B (Test 1, random, seed 0), C (Test 1, random, seed 1),
   D (Test 2, random, seed 0); training time 13,112 to 13,686 s each on CPU.
 - Median parameter error at 600k: A 3.1% (started at the truth), B 4.4%, C 6.4%, D 8.6%
-  (paper Test 1: 5.2%). C2 converges to about 35 (−76%) in every run; tp at its upper bound in C
+  (paper Test 1: 5.2%). $C_2$ converges to about 35 ($`-76\%`$) in every run; $t_p$ at its upper bound in C
   and D.
 - **The 600k values are not converged**: parameters were still moving toward the truth.
-- Latent-state relative L2 1.0e-2 to 1.3e-1; glucose 1.5e-4 to 2.0e-4. Forecast from the known
-  x(1799) with inferred parameters: G relative L2 after the unseen 2000-min meal 0.35% (A) to
+- Latent-state relative $L^2$ $1.0\times 10^{-2}$ to $1.3\times 10^{-1}$; glucose $1.5\times 10^{-4}$ to $2.0\times 10^{-4}$. Forecast from the known
+  $x(1799)$ with inferred parameters: G relative $L^2$ after the unseen 2000-min meal 0.35% (A) to
   1.3% (D).
 
 ## Milestone 4: convergence and identifiability (2026-11-17 to 2026-11-21)
@@ -96,21 +96,21 @@ Report: `docs/audit/MILESTONE_4_IDENTIFIABILITY.md`; details in
   per 50k, and loss trends not distinguishable from zero.
 - Extension of **run B only** (600k to 700k to 800k): criterion met at 800k; median parameter
   error 4.4% to 0.7%; **16 of 17 parameters within 2.8%**; latent states 4.8 times better;
-  glucose forecast 6 times better. **C2 unchanged at 34.65 (−76%).**
+  glucose forecast 6 times better. **$C_2$ unchanged at 34.65 ($`-76\%`$).**
 - Sensitivity (complex step, log coordinates): full numerical rank 17 at the truth (tolerance
-  1e-6 of the largest singular value), condition number 2.5e4; the weakest direction is the C2
-  axis (norm 39 times below the next parameter); the second is (C4, U0, C5, Rm, ti). Imposing
-  x(1799) exactly fixes 6 combinations but not C2.
-- C2: f2 is saturated (at least 99.68% of Ub at the truth); the profile is flat at 0.16 mg
-  glucose RMSE for C2 up to about 72, with a unique minimum at 144. Classified as a practical
+  $10^{-6}$ of the largest singular value), condition number $2.5\times 10^{4}$; the weakest direction is the $C_2$
+  axis (norm 39 times below the next parameter); the second is ($C_4$, $U_0$, $C_5$, $R_m$, $t_i$). Imposing
+  $x(1799)$ exactly fixes 6 combinations but not C2.
+- $C_2$: $f_2$ is saturated (at least 99.68% of $U_b$ at the truth); the profile is flat at 0.16 mg
+  glucose RMSE for $C_2$ up to about 72, with a unique minimum at 144. Classified as a practical
   (weak) identifiability limitation under this design, not proven structural.
-- tp: sharp unique profile minimum at the truth; its 600k error was an optimisation limitation.
+- $t_p$: sharp unique profile minimum at the truth; its 600k error was an optimisation limitation.
 - Environment: results reproduced bitwise in an isolated virtual environment built from
   `uv.lock` (replays, resume and checkpoint predictions).
 
 ## Limitations
 - Synthetic, noise-free observations only.
-- The inverse problems know the full six-dimensional state at t = 0 and t = 1799.
+- The inverse problems know the full six-dimensional state at $t = 0$ and $t = 1799$.
 - Only run B was extended; runs A, C, D and Test 2 remain unconverged at 600k; one seed per
   configuration.
 - Local sensitivity analysis and two coarse profiles; 27 of 34 terminal-state profile fits hit

@@ -11,7 +11,7 @@ experiments were launched (recovery check finished 13:04, launch 13:06).
 | Requirement | Implementation |
 |---|---|
 | Contents | model `state_dict` (weights and the normalisation buffers x0, x1, output scale), bounded-parameter raw values, Adam state (`exp_avg`, `exp_avg_sq`, `step` for every tensor, param groups), StepLR state (if used), stage and iteration, RNG states (torch, the run's `numpy.Generator`, numpy global, Python `random`), full loss and parameter history, initial parameter values, cumulative training time, session list, optimiser step counter, configuration, a run fingerprint, normalisation constants (x0, x1, scale, t-scale, T0, T1) |
-| Data identity | fingerprint holds SHA-256 hashes of t_col, x0, x1, meal times and amounts, observation times and values, the experiment-defining configuration fields, the thread count, the torch version and SHA-256 hashes of `model.py`, `sbinn.py`, `checkpoint.py` |
+| Data identity | fingerprint holds SHA-256 hashes of $t_col$, x0, x1, meal times and amounts, observation times and values, the experiment-defining configuration fields, the thread count, the torch version and SHA-256 hashes of `model.py`, `sbinn.py`, `checkpoint.py` |
 | Sampling state | training is full batch on fixed collocation points; observation indices come from `data_seed`; both are covered by the data hashes. There is no stochastic batch order to save. |
 | Semantics | a checkpoint labelled (stage, it) holds the state **before** iteration `it` is computed; resume re-enters the loop at exactly `it` |
 | Frequency | every 5,000 iterations or 300 s, whichever first (configurable); also at the stage-1/stage-2 transition (`ckpt_stage1_end.pt`) and at completion (`ckpt_final.pt`) |

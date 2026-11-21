@@ -8,7 +8,7 @@ Date: 2026-11-16/17. Subject: `forward_ic` (`results/forward_ic/`, `runs/forward
 |---|---|---|
 | Code | commit `cb047fc` (2026-11-16 18:17:17 +0100) | every source file (`model.py`, `sbinn.py`, `run_experiment.py`, `lanes.sh`) was last modified at or before 18:15:55, before the run started (config written 18:15:57); `git diff cb047fc -- src scripts tests` was empty when Milestone 2 began. The run started about 80 s before the commit, so the working tree, not the commit object, was executed; content is identical. |
 | Command | `scripts/lanes.sh A`, first line: `nice -n 10 uv run python scripts/run_experiment.py --name forward_ic --problem forward --iters 200000 --lr-decay-every 50000` | `lanes.sh`, `config.json` |
-| Configuration | mode `ic`, infer none, 200,000 Adam iterations, lr 1e-3 halved every 50,000, ODE weights [1, 1, 0.01, 1, 1, 1], collocation t = 0..1799 (step 1), seed 0, 4 threads | `config.json` |
+| Configuration | mode `ic`, infer none, 200,000 Adam iterations, lr $10^{-3}$ halved every 50,000, ODE weights [1, 1, 0.01, 1, 1, 1], collocation $t=0,\ldots,1799$ (step 1), seed 0, 4 threads | `config.json` |
 | Seeds | `torch.manual_seed(0)` (network init); `numpy.default_rng(0)` (unused in the forward branch) | `sbinn.py::train` |
 | Environment | project `.venv`, CPython 3.12.2 (base interpreter `/opt/anaconda3/bin`, packages isolated), torch 2.15.0, numpy 2.5.5, scipy 1.18.1, matplotlib 3.11.2; `uv.lock` committed | `.venv/pyvenv.cfg`, runtime versions |
 | Hardware | Apple M3 Pro, CPU only, float32 | `sysctl`; code |
@@ -20,7 +20,7 @@ Date: 2026-11-16/17. Subject: `forward_ic` (`results/forward_ic/`, `runs/forward
 
 | Check | Result |
 |---|---|
-| Checkpoint reload: rebuild `SBINN(mode="ic")`, `load_state_dict(strict=True)`, predict on t = 0..1799 and compare with the stored `nn_prediction.npy` | identical (max abs difference 0.0) |
+| Checkpoint reload: rebuild `SBINN(mode="ic")`, `load_state_dict(strict=True)`, predict on $t=0,\ldots,1799$ and compare with the stored `nn_prediction.npy` | identical (max abs difference 0.0) |
 | Short replay: first 2,000 iterations with the identical configuration and 4 threads (`scripts/forward_replay_check.py`) | per-state losses **bitwise equal** to `history.json` at iterations 0, 1,000 and 2,000; 9.2 ms/iteration on an otherwise idle CPU; 18 s |
 | Information audit (no data, no terminal state, no inferred parameters) | confirmed, see MILESTONE_2_FORWARD_VALIDATION.md §2 |
 
@@ -54,12 +54,12 @@ Estimated cost (from measured 9.2 ms/iteration idle and 12.8 ms/iteration under 
 
 | Mode | Wall time | CPU | Memory | Disk |
 |---|---|---|---|---|
-| sequential, 4 threads each | 2 × 31 min ≈ 62 min | ≈ 4 thread-hours | < 1 GB | < 1 MB per run |
-| concurrent, 4 threads each | ≈ 43 min | ≈ 6 thread-hours (contention) | < 2 GB | < 1 MB per run |
+| sequential, 4 threads each | $2 \times 31$ min $\approx 62$ min | $\approx 4$ thread-hours | < 1 GB | < 1 MB per run |
+| concurrent, 4 threads each | $\approx 43$ min | $\approx 6$ thread-hours (contention) | < 2 GB | < 1 MB per run |
 
 Expected scientific benefit: separates structural features (the meal-kink error, expected to be
 seed-independent because it is set by the smooth network) from optimisation noise (interior
-errors around 1e-4). Without them, the forward accuracy is a single-seed result. Benefit is
+errors around $10^{-4}$). Without them, the forward accuracy is a single-seed result. Benefit is
 moderate: the forward problem is not the paper's main claim, so these runs are lower priority
 than relaunching the inverse runs with checkpointing.
 
