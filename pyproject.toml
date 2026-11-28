@@ -22,3 +22,12 @@ packages = ["src/sbinn_ultradian"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
+
+# Linux (including CI) uses the CPU-only PyTorch build; macOS wheels come from PyPI as before.
+[tool.uv.sources]
+torch = [{ index = "pytorch-cpu", marker = "sys_platform == 'linux'" }]
+
+[[tool.uv.index]]
+name = "pytorch-cpu"
+url = "https://download.pytorch.org/whl/cpu"
+explicit = true
