@@ -404,7 +404,7 @@ about 3.7 h (4 threads).
 # forward problem (extension)
 uv run python scripts/run_experiment.py --name forward_ic --problem forward --iters 200000 --lr-decay-every 50000
 
-# inverse runs A to D (locked protocol, docs/audit/INVERSE_EXPERIMENT_PROTOCOL.md)
+# inverse runs A to D (fixed protocol, docs/audit/INVERSE_EXPERIMENT_PROTOCOL.md)
 uv run python scripts/run_experiment.py --name m3A_t1_center    --problem inverse --params test1 --init center --iters 600000
 uv run python scripts/run_experiment.py --name m3B_t1_random_s0 --problem inverse --params test1 --init random --seed 0 --iters 600000
 uv run python scripts/run_experiment.py --name m3C_t1_random_s1 --problem inverse --params test1 --init random --seed 1 --iters 600000
@@ -453,7 +453,7 @@ tests/              deterministic CPU tests, including short forward and inverse
 results/            run summaries, histories, metrics and figures
 docs/audit/         technical reports: reference comparison, forward validation,
                     inverse reproduction, convergence, sensitivity, profiles
-docs/STATUS.md      run log and summary of all results
+docs/STATUS.md      sources, design decisions and run summary
 docs/REDACTIONS.md  provenance of path redactions in seven result files
 ```
 
@@ -462,7 +462,6 @@ Main reports: [inverse reproduction](docs/audit/MILESTONE_3_INVERSE_REPRODUCTION
 [convergence analysis](docs/audit/CONVERGENCE_ANALYSIS.md),
 [parameter sensitivity](docs/audit/PARAMETER_SENSITIVITY.md),
 [profile analysis](docs/audit/PROFILE_ANALYSIS.md),
-[identifiability summary](docs/audit/MILESTONE_4_IDENTIFIABILITY.md),
 [reference comparison](docs/audit/REFERENCE_COMPARISON.md).
 
 ## Possible extensions
