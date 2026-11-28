@@ -1,8 +1,34 @@
 # SBINN for the ultradian glucose-insulin model
 
-A PyTorch implementation and analysis of the systems-biology-informed neural network (SBINN)
-of Yazdani, Lu, Raissi and Karniadakis (PLoS Comput Biol 2020) applied to the ultradian
-endocrine model of glucose-insulin interaction (Sturis et al. 1991). The repository covers:
+[![Scientific CI](https://github.com/AdebanjiAdelowo/sbinn-ultradian-endocrine/actions/workflows/ci.yml/badge.svg)](https://github.com/AdebanjiAdelowo/sbinn-ultradian-endocrine/actions/workflows/ci.yml)
+
+This repository is an independent PyTorch implementation of the systems-biology-informed neural
+network (SBINN) of Yazdani, Lu, Raissi and Karniadakis (PLoS Comput Biol 2020), which infers the
+physiological parameters and unobserved states of the ultradian glucose-insulin model
+(Sturis et al. 1991) from glucose observations. It reproduces the paper's inverse problem and
+adds a convergence and identifiability analysis that separates optimisation error from the limits
+of what the data can determine.
+
+**Headline result.** In one inverse run (Test 1, 17 unknown parameters, random start, seed 0),
+extending training from the protocol budget of 600k to 800k iterations, where a convergence
+criterion fixed in advance was met, reduced the median parameter error from 4.4% to 0.7%, with
+16 of 17 parameters within 2.8% of the truth. The exception is $C_2$, which converged to 34.65
+against a true value of 144 (76% low): the identifiability analysis finds it weakly (practically)
+identifiable under this experimental design, because the glucose uptake term it controls is
+saturated and its profile is flat for every $C_2$ up to about 72. A second weak direction, the
+insulin-uptake combination of $C_4$, $U_0$, $C_5$, $R_m$ and $t_i$, was recovered in this run, but
+its identifiability is inconclusive and untested under noise. All data are synthetic and
+noise-free, the network also knows the full state at $t = 0$ and $t = 1799$ min, and the other
+three runs were not extended and remain unconverged at 600k.
+
+![Run B: each inferred parameter divided by its true value over 0 to 800k iterations; the shaded band marks the 600k to 800k extension](results/validation/identifiability/figures/fig1_parameter_trajectories_extension.png)
+
+*Run B, each inferred parameter divided by its true value. In the 600k to 800k extension
+(shaded) 16 parameters settle at 1; $C_2$ stays near 0.24.*
+
+## Overview
+
+The repository covers:
 
 * **the inverse problem** of the paper (Test 1: 17 unknown parameters; Test 2: 20), in which the
   network reconstructs all six states and infers the physiological parameters;
@@ -294,9 +320,8 @@ drift fell from 9.5% to 2.6% to 0.87% per 50k, meeting the criterion at 800k.
 | Glucose forecast after the unseen 100 g meal, relative $L^2$ | $4.9\times 10^{-3}$ | $7.8\times 10^{-4}$ |
 
 Most of the 600k parameter error was therefore incomplete optimisation, and a flat loss was not
-evidence of converged parameters. Runs A, C and D and Test 2 were not extended.
-
-![Run B parameter trajectories over 0 to 800k iterations](results/validation/identifiability/figures/fig1_parameter_trajectories_extension.png)
+evidence of converged parameters. Runs A, C and D and Test 2 were not extended. The parameter
+trajectories are shown in the figure at the top of this page.
 
 ### Identifiability of $C_2$
 
@@ -367,7 +392,7 @@ Matplotlib, PyTorch, pytest) are pinned in `uv.lock`.
 
 ```bash
 uv sync
-uv run pytest -q          # 40 deterministic CPU tests, no network access
+uv run pytest -q          # 43 deterministic CPU tests, no network access
 ```
 
 ## Reproducing the experiments
@@ -423,7 +448,8 @@ src/sbinn_ultradian/
   evaluation.py     reference solutions, evaluation sets, metrics, residuals
   sensitivity.py    complex-step sensitivities
 scripts/            experiments, evaluation, analysis and figure scripts
-tests/              deterministic CPU tests
+tests/              deterministic CPU tests, including short forward and inverse smoke runs
+.github/workflows/  Scientific CI: the test suite on CPU from uv.lock, network disabled
 results/            run summaries, histories, metrics and figures
 docs/audit/         technical reports: reference comparison, forward validation,
                     inverse reproduction, convergence, sensitivity, profiles
