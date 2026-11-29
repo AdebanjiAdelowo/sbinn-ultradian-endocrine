@@ -6,9 +6,9 @@ Audit date: 2026-11-16. Auditor: Claude (Opus 5.5) in a Claude Code session.
 
 | ID | Source | Version / pin |
 |---|---|---|
-| P | Yazdani, Lu, Raissi, Karniadakis, PLoS Comput Biol 16(11): e1007575 (2020), main text | PDF from assignment zip, `reference/yazdani2020_sbinn.pdf` |
+| P | Yazdani, Lu, Raissi, Karniadakis, PLoS Comput Biol 16(11): e1007575 (2020), main text | PDF from the provided reference package, `reference/yazdani2020_sbinn.pdf` |
 | S4 | S4 Text, "Ultradian endocrine model" | `reference/pcbi.1007575.s004.pdf` |
-| S3 | S3 Table (nominal values and ranges) | **Not obtained.** Referenced by P and S4 but not in the assignment zip |
+| S3 | S3 Table (nominal values and ranges) | **Not obtained.** Referenced by P and S4 but not in the provided reference package |
 | R | `lu-group/sbinn`, cloned 2026-11-16 | commit `2d2639a83e799fed32ee0a2d805ac5e87e38915e` (2025-03-19, "Add JAX backend support"); files `sbinn/data_generation.py`, `sbinn/sbinn_tf.py`, `sbinn/sbinn_pytorch.py`, `sbinn/sbinn_jax.py`, `sbinn/variable_to_parameter_transform.py`, `practical_identifiability.jl`, `structural_identifiability.ipynb` |
 | O | This project | commit `cb047fc` plus uncommitted `docs/STATUS.md` edit |
 
